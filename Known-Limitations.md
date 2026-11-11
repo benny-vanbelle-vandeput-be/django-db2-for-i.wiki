@@ -227,7 +227,9 @@ as Db2 for i does:
 
 Change such values first, in a data migration, then narrow the field. In a
 migration's transaction the table is locked before the check, so no such
-value can arrive in between; with `atomic = False` there is no lock.
+value can arrive in between (until the migration commits or rolls back, as in
+"Adding a NOT NULL column without a default"); with `atomic = False` there is no
+lock.
 
 Not checked: a change **to** `FloatField` (`DOUBLE`) rounds to the nearest
 double, as on other databases (a `BigIntegerField` above 2^53 loses its last
@@ -298,10 +300,13 @@ so the column ends up NOT NULL without a default, as on PostgreSQL.
 - **The table is locked while the migration runs:** in a migration's
   transaction (`atomic`, the default) the backend runs `LOCK TABLE ... IN
   EXCLUSIVE MODE` before it checks for rows, so no row can be added in
-  between. The lock lasts until the migration commits. What other jobs can
-  still do with the table meanwhile (read it?) is not verified yet; expect
-  other jobs that write to the table to wait until the migration ends.
-- **`atomic = False`:** without a transaction the lock ends at once, so a row
+  between. Other jobs can then do nothing with the table, not even read it
+  (`WITH UR` included): they wait, and fail with SQL0913 after the job's wait
+  time (about 30 seconds on PUB400). The lock ends with the migration's commit or
+  rollback (with an outer `atomic()`, with that one). That commit closes the
+  connection's open cursors, so do not iterate a queryset across such a
+  migration in the same transaction.
+- **`atomic = False`:** outside a transaction there is no lock, so a row
   inserted by another job between the check and the `ADD COLUMN` would get
   the system default.
 - **`sqlmigrate`** has no database to check: it shows the `DEFAULT NOT NULL`
