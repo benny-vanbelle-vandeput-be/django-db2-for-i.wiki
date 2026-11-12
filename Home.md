@@ -20,7 +20,8 @@ DATABASES = {"default": {"ENGINE": "django_db2_for_i", ...}}
 
 ## Pages
 
-- [Installation](Installation)
+- [Installation](Installation): install, first steps, check your own IBM i
+- [Upgrading](Upgrading): what changes between beta releases
 - [ODBC driver setup](ODBC-Driver-Setup)
 - [Configuration](Configuration): `DATABASES` and `OPTIONS`
 - [IBM i requirements](IBM-i-Requirements): journaling, authorities
