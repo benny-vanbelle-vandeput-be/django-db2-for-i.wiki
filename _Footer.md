@@ -1,2 +1,2 @@
-Generated from [`docs/user/`](https://github.com/benny-vanbelle-vandeput-be/django-db2-for-i/tree/10cf4bfad5f184a8fd7eefdb25fe3be82a37088a/docs/user)
-at `10cf4bf`. Do not edit the wiki: changes here are overwritten.
+Generated from [`docs/user/`](https://github.com/benny-vanbelle-vandeput-be/django-db2-for-i/tree/169046d588f6420243b60b25cfea4e272298105d/docs/user)
+at `169046d`. Do not edit the wiki: changes here are overwritten.

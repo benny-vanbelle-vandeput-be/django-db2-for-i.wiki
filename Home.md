@@ -24,6 +24,7 @@ DATABASES = {"default": {"ENGINE": "django_db2_for_i", ...}}
 - [Upgrading](Upgrading): what changes between beta releases
 - [ODBC driver setup](ODBC-Driver-Setup)
 - [Configuration](Configuration): `DATABASES` and `OPTIONS`
+- [Names and libraries](Names-and-Libraries): IBM i system names, tables in another library
 - [IBM i requirements](IBM-i-Requirements): journaling, authorities
 - [Known limitations](Known-Limitations)
 - [Troubleshooting](Troubleshooting): errors by SQLCODE
