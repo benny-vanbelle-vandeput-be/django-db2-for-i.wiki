@@ -28,6 +28,7 @@ DATABASES = {"default": {"ENGINE": "django_db2_for_i", ...}}
 - [IBM i requirements](IBM-i-Requirements): journaling, authorities
 - [Known limitations](Known-Limitations)
 - [Troubleshooting](Troubleshooting): errors by SQLCODE
+- [Comparison with ibm_db_django](Comparison-with-ibm_db_django): IBM's Db2 backend, feature by feature
 
 ## Supported versions
 
